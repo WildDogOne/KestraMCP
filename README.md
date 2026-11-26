@@ -40,15 +40,15 @@ Notes on `claude mcp add`:
 
 ## Configuration
 
-| Env var | Default | Effect |
-| --- | --- | --- |
-| `KESTRA_URL` | (required) | Base URL of the instance, without `/api/v1`, e.g. `http://localhost:8080` |
-| `KESTRA_API_TOKEN` | | Sent as `Authorization: Bearer …` (Enterprise/Cloud API tokens) |
-| `KESTRA_USERNAME` / `KESTRA_PASSWORD` | | Basic auth (OSS). Ignored if a token is set. Neither set: no auth |
-| `KESTRA_TENANT` | `main` | Tenant for tenant-scoped endpoints. OSS is always `main` |
-| `KESTRA_EDITION` | `oss` | `oss` drops Enterprise-only endpoints, `ee` serves everything |
-| `KESTRA_TOOLSETS` | `all` | Comma-separated toolsets, e.g. `flows,executions,logs,kv` |
-| `KESTRA_READ_ONLY` | `false` | `true` drops every write tool |
+| Env var                               | Default    | Effect                                                                    |
+|---------------------------------------|------------|---------------------------------------------------------------------------|
+| `KESTRA_URL`                          | (required) | Base URL of the instance, without `/api/v1`, e.g. `http://localhost:8080` |
+| `KESTRA_API_TOKEN`                    |            | Sent as `Authorization: Bearer …` (Enterprise/Cloud API tokens)           |
+| `KESTRA_USERNAME` / `KESTRA_PASSWORD` |            | Basic auth (OSS). Ignored if a token is set. Neither set: no auth         |
+| `KESTRA_TENANT`                       | `main`     | Tenant for tenant-scoped endpoints. OSS is always `main`                  |
+| `KESTRA_EDITION`                      | `oss`      | `oss` drops Enterprise-only endpoints, `ee` serves everything             |
+| `KESTRA_TOOLSETS`                     | `all`      | Comma-separated toolsets, e.g. `flows,executions,logs,kv`                 |
+| `KESTRA_READ_ONLY`                    | `false`    | `true` drops every write tool                                             |
 
 When running from a checkout, a `.env` file in the current directory is also read (see
 [`.env.example`](.env.example)).
