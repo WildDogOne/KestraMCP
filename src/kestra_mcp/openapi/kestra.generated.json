@@ -3,7 +3,7 @@
  "info": {
   "title": "Kestra EE",
   "description": "All API operations, except for Instance-owner-only endpoints, require a tenant identifier in the HTTP path.<br/>\nEndpoints designated as Instance-owner-only are not tenant-scoped.",
-  "version": "2.1.0-SNAPSHOT"
+  "version": "2.0.8"
  },
  "tags": [
   {
@@ -70,6 +70,7 @@
      "Audit Logs"
     ],
     "summary": "Export all audit logs as a streamed CSV file",
+    "description": "Instance-owner-only.",
     "operationId": "exportAuditLogsForAllTenants",
     "parameters": [
      {
@@ -146,7 +147,8 @@
     "tags": [
      "Audit Logs"
     ],
-    "summary": "Search for audit logs across all tenants, required to be an instance owner",
+    "summary": "Search for audit logs across all tenants",
+    "description": "Instance-owner-only.",
     "operationId": "searchAuditLogsForAllTenants",
     "parameters": [
      {
@@ -260,7 +262,7 @@
      "Audit Logs"
     ],
     "summary": "Retrieve the diff between audit logs from global resource like users",
-    "description": "Retrieves the diff between the current version and a selected previous version of a given resource based on audit logs.",
+    "description": "Instance-owner-only. Retrieves the diff between the current version and a selected previous version of a given resource based on audit logs.",
     "operationId": "getGlobalResourceDiffFromAuditLog",
     "parameters": [
      {
@@ -953,7 +955,7 @@
      "Maintenance"
     ],
     "summary": "Enter cluster maintenance mode",
-    "description": "Requires a role with the INFRASTRUCTURE permission (Instance-owner-only).",
+    "description": "Instance-owner-only. Requires a role with the INFRASTRUCTURE permission.",
     "operationId": "enterMaintenance",
     "responses": {
      "200": {
@@ -1017,7 +1019,7 @@
      "Maintenance"
     ],
     "summary": "Exit cluster maintenance mode",
-    "description": "Requires a role with the INFRASTRUCTURE permission (Instance-owner-only).",
+    "description": "Instance-owner-only. Requires a role with the INFRASTRUCTURE permission.",
     "operationId": "exitMaintenance",
     "responses": {
      "200": {
@@ -1081,7 +1083,7 @@
      "Maintenance"
     ],
     "summary": "Get maintenance mode status",
-    "description": "Returns maintenance mode status and per-service readiness.",
+    "description": "Instance-owner-only. Returns maintenance mode status and per-service readiness.",
     "operationId": "maintenanceStatus",
     "responses": {
      "200": {
@@ -1144,6 +1146,7 @@
      "Mcp"
     ],
     "summary": "List all MCP servers across all tenants",
+    "description": "Instance-owner-only.",
     "operationId": "listAllMcpServers",
     "parameters": [
      {
@@ -1322,15 +1325,11 @@
      "Policies"
     ],
     "summary": "Create an instance-scope policy from its YAML source",
+    "description": "Instance-owner-only.",
     "operationId": "createInstancePolicy",
     "requestBody": {
      "content": {
       "application/x-yaml": {
-       "schema": {
-        "type": "string"
-       }
-      },
-      "application/yaml": {
        "schema": {
         "type": "string"
        }
@@ -1399,6 +1398,7 @@
      "Policies"
     ],
     "summary": "Delete instance-scope policies by their IDs",
+    "description": "Instance-owner-only.",
     "operationId": "deleteInstancePoliciesByIds",
     "requestBody": {
      "content": {
@@ -1474,6 +1474,7 @@
      "Policies"
     ],
     "summary": "Export every instance-scope policy as YAML documents joined by '---'",
+    "description": "Instance-owner-only.",
     "operationId": "exportInstancePolicies",
     "responses": {
      "200": {
@@ -1537,6 +1538,7 @@
      "Policies"
     ],
     "summary": "Export instance-scope policies by their IDs as YAML documents joined by '---'",
+    "description": "Instance-owner-only.",
     "operationId": "exportInstancePoliciesByIds",
     "requestBody": {
      "content": {
@@ -1613,6 +1615,7 @@
      "Policies"
     ],
     "summary": "Search instance-scope policies, including the read-only STATIC policies declared in configuration",
+    "description": "Instance-owner-only.",
     "operationId": "searchInstancePolicies",
     "parameters": [
      {
@@ -1723,15 +1726,11 @@
      "Policies"
     ],
     "summary": "Validate an instance-scope policy YAML source without persisting it",
+    "description": "Instance-owner-only.",
     "operationId": "validateInstancePolicy",
     "requestBody": {
      "content": {
       "application/x-yaml": {
-       "schema": {
-        "type": "string"
-       }
-      },
-      "application/yaml": {
        "schema": {
         "type": "string"
        }
@@ -1800,6 +1799,7 @@
      "Policies"
     ],
     "summary": "Get an instance-scope policy, or with scope=STATIC a read-only policy declared in configuration",
+    "description": "Instance-owner-only.",
     "operationId": "getInstancePolicy",
     "parameters": [
      {
@@ -1879,6 +1879,7 @@
      "Policies"
     ],
     "summary": "Update an instance-scope policy from its YAML source",
+    "description": "Instance-owner-only.",
     "operationId": "updateInstancePolicy",
     "parameters": [
      {
@@ -1893,11 +1894,6 @@
     "requestBody": {
      "content": {
       "application/x-yaml": {
-       "schema": {
-        "type": "string"
-       }
-      },
-      "application/yaml": {
        "schema": {
         "type": "string"
        }
@@ -1964,6 +1960,7 @@
      "Policies"
     ],
     "summary": "Delete an instance-scope policy",
+    "description": "Instance-owner-only.",
     "operationId": "deleteInstancePolicy",
     "parameters": [
      {
@@ -2029,6 +2026,7 @@
      "Policies"
     ],
     "summary": "Dry-run an instance-scope policy, or with scope=STATIC a policy declared in configuration, against every flow",
+    "description": "Instance-owner-only.",
     "operationId": "evaluateInstancePolicy",
     "parameters": [
      {
@@ -2133,7 +2131,7 @@
      "Services"
     ],
     "summary": "List all active services",
-    "description": "Requires a role with the INFRASTRUCTURE permission (Instance-owner-only).",
+    "description": "Instance-owner-only. Requires a role with the INFRASTRUCTURE permission.",
     "operationId": "getActiveServices",
     "responses": {
      "200": {
@@ -2196,7 +2194,7 @@
      "Services"
     ],
     "summary": "Search for a service (e.g. Worker, Executor, etc)",
-    "description": "Requires a role with the INFRASTRUCTURE permission (Instance-owner-only).",
+    "description": "Instance-owner-only. Requires a role with the INFRASTRUCTURE permission.",
     "operationId": "searchServices",
     "parameters": [
      {
@@ -2310,7 +2308,7 @@
      "Services"
     ],
     "summary": "Retrieve details of a specific service",
-    "description": "Requires a role with the INFRASTRUCTURE permission (Instance-owner-only).",
+    "description": "Instance-owner-only. Requires a role with the INFRASTRUCTURE permission.",
     "operationId": "getService",
     "parameters": [
      {
@@ -2914,6 +2912,9 @@
      "content": {
       "multipart/form-data": {
        "schema": {
+        "required": [
+         "file"
+        ],
         "type": "object",
         "properties": {
          "file": {
@@ -3353,7 +3354,7 @@
      "Worker Groups"
     ],
     "summary": "List all worker groups",
-    "description": "Instance owner only. Lists all worker groups with their configuration and token summaries.",
+    "description": "Instance-owner-only. Lists all worker groups with their configuration and token summaries.",
     "operationId": "list",
     "parameters": [
      {
@@ -3429,7 +3430,7 @@
      "Worker Groups"
     ],
     "summary": "Create a worker group",
-    "description": "Instance owner only. Creates a new worker group with routing configuration.",
+    "description": "Instance-owner-only. Creates a new worker group with routing configuration.",
     "operationId": "create",
     "requestBody": {
      "content": {
@@ -3502,7 +3503,7 @@
      "Worker Groups"
     ],
     "summary": "Get worker group detail",
-    "description": "Instance owner only. Retrieves details of a specific worker group including token summaries.",
+    "description": "Instance-owner-only. Retrieves details of a specific worker group including token summaries.",
     "operationId": "get",
     "parameters": [
      {
@@ -3574,7 +3575,7 @@
      "Worker Groups"
     ],
     "summary": "Update a worker group",
-    "description": "Instance owner only. Replaces the worker group's full desired state (name, description, subscriptions) in a single transactional save. Subscriptions absent from the submitted list are dropped; the underlying WorkerQueue is preserved. Granular POST/PATCH/DELETE /subscriptions endpoints remain for one-off edits. When the Worker Queues feature is disabled, subscriptions are immutable: the stored set is preserved and only the name and description are updated.",
+    "description": "Instance-owner-only. Replaces the worker group's full desired state (name, description, subscriptions) in a single transactional save. Subscriptions absent from the submitted list are dropped; the underlying WorkerQueue is preserved. Granular POST/PATCH/DELETE /subscriptions endpoints remain for one-off edits. When the Worker Queues feature is disabled, subscriptions are immutable: the stored set is preserved and only the name and description are updated.",
     "operationId": "update",
     "parameters": [
      {
@@ -3656,7 +3657,7 @@
      "Worker Groups"
     ],
     "summary": "Delete a worker group",
-    "description": "Instance owner only.",
+    "description": "Instance-owner-only.",
     "operationId": "delete",
     "parameters": [
      {
@@ -3763,7 +3764,7 @@
      "Worker Groups"
     ],
     "summary": "Live capacity snapshot for a worker group",
-    "description": "Instance owner only. Returns the live allocated and used slot counts per subscription, aggregated across all running workers in the group. Backed by service-liveness metrics emitted by the controller.",
+    "description": "Instance-owner-only. Returns the live allocated and used slot counts per subscription, aggregated across all running workers in the group. Backed by service-liveness metrics emitted by the controller.",
     "operationId": "getCapacity",
     "parameters": [
      {
@@ -3837,7 +3838,7 @@
      "Worker Groups"
     ],
     "summary": "Add a Worker Queue subscription to a worker group",
-    "description": "Instance owner only. Adds a subscription edge from the worker group to an existing WorkerQueue identified by its id (or the reserved \"default\" sentinel for the global default queue). Returns the updated worker group.",
+    "description": "Instance-owner-only. Adds a subscription edge from the worker group to an existing WorkerQueue identified by its id (or the reserved \"default\" sentinel for the global default queue). Returns the updated worker group.",
     "operationId": "addSubscription",
     "parameters": [
      {
@@ -3921,7 +3922,7 @@
      "Worker Groups"
     ],
     "summary": "Remove a subscription by WorkerQueue id",
-    "description": "Instance owner only. Drops the subscription edge from this worker group to the given WorkerQueue. The WorkerQueue itself is not deleted \u2014 it remains available for other worker groups and can be re-subscribed later.",
+    "description": "Instance-owner-only. Drops the subscription edge from this worker group to the given WorkerQueue. The WorkerQueue itself is not deleted \u2014 it remains available for other worker groups and can be re-subscribed later.",
     "operationId": "removeSubscription",
     "parameters": [
      {
@@ -4002,7 +4003,7 @@
      "Worker Groups"
     ],
     "summary": "Update a subscription's reserved capacity",
-    "description": "Instance owner only. Updates the {@code reservedPercent} commitment on an existing subscription. Tags are immutable on a subscription (they belong to the WorkerQueue itself); only the worker-group-side reservation can be edited via this endpoint.",
+    "description": "Instance-owner-only. Updates the {@code reservedPercent} commitment on an existing subscription. Tags are immutable on a subscription (they belong to the WorkerQueue itself); only the worker-group-side reservation can be edited via this endpoint.",
     "operationId": "updateSubscriptionReservation",
     "parameters": [
      {
@@ -4095,7 +4096,7 @@
      "Worker Groups"
     ],
     "summary": "Generate a registration token",
-    "description": "Instance owner only. Generates a new registration token for the worker group. The plaintext token is returned only once.",
+    "description": "Instance-owner-only. Generates a new registration token for the worker group. The plaintext token is returned only once.",
     "operationId": "generateToken",
     "parameters": [
      {
@@ -4179,7 +4180,7 @@
      "Worker Groups"
     ],
     "summary": "Delete a registration token",
-    "description": "Instance owner only. Permanently deletes a token from the worker group.",
+    "description": "Instance-owner-only. Permanently deletes a token from the worker group.",
     "operationId": "deleteToken",
     "parameters": [
      {
@@ -4262,7 +4263,7 @@
      "Worker Groups"
     ],
     "summary": "Revoke a registration token",
-    "description": "Instance owner only. Revokes a token, preventing further authentication.",
+    "description": "Instance-owner-only. Revokes a token, preventing further authentication.",
     "operationId": "revokeToken",
     "parameters": [
      {
@@ -4345,7 +4346,7 @@
      "Worker Groups"
     ],
     "summary": "List running workers for a worker group",
-    "description": "Instance owner only. Lists all running workers registered to this worker group, with their metrics.",
+    "description": "Instance-owner-only. Lists all running workers registered to this worker group, with their metrics.",
     "operationId": "listRunningWorkers",
     "parameters": [
      {
@@ -4419,7 +4420,7 @@
      "WorkerQueues"
     ],
     "summary": "List all Worker Queues",
-    "description": "Instance owner only. Lists all Worker Queues with their tag set, tenant scope, and active worker count.",
+    "description": "Instance-owner-only. Lists all Worker Queues with their tag set, tenant scope, and active worker count.",
     "operationId": "list_1",
     "responses": {
      "200": {
@@ -4480,7 +4481,7 @@
      "WorkerQueues"
     ],
     "summary": "Create a Worker Queue",
-    "description": "Instance owner only. Creates a new Worker Queue with the given tag set and tenant scope.",
+    "description": "Instance-owner-only. Creates a new Worker Queue with the given tag set and tenant scope.",
     "operationId": "create_1",
     "requestBody": {
      "description": "The Worker Queue definition",
@@ -4554,7 +4555,7 @@
      "WorkerQueues"
     ],
     "summary": "Get Worker Queue detail",
-    "description": "Instance owner only. Retrieves details of a specific Worker Queue including its active workers.",
+    "description": "Instance-owner-only. Retrieves details of a specific Worker Queue including its active workers.",
     "operationId": "get_1",
     "parameters": [
      {
@@ -4625,7 +4626,7 @@
      "WorkerQueues"
     ],
     "summary": "Update a Worker Queue",
-    "description": "Instance owner only. Updates a Worker Queue's tags, tenant scope, name, and description. The id is immutable.",
+    "description": "Instance-owner-only. Updates a Worker Queue's tags, tenant scope, name, and description. The id is immutable.",
     "operationId": "update_1",
     "parameters": [
      {
@@ -4707,7 +4708,7 @@
      "WorkerQueues"
     ],
     "summary": "Delete a Worker Queue",
-    "description": "Instance owner only.",
+    "description": "Instance-owner-only.",
     "operationId": "delete_1",
     "parameters": [
      {
@@ -4793,7 +4794,7 @@
      "WorkerQueues"
     ],
     "summary": "List worker groups subscribing to a Worker Queue",
-    "description": "Instance owner only. Returns the worker groups that subscribe to this Worker Queue. A non-empty list means the queue cannot be deleted until the subscription(s) are removed.",
+    "description": "Instance-owner-only. Returns the worker groups that subscribe to this Worker Queue. A non-empty list means the queue cannot be deleted until the subscription(s) are removed.",
     "operationId": "subscribers",
     "parameters": [
      {
@@ -4876,7 +4877,7 @@
      "Worker Auth"
     ],
     "summary": "List all registered workers",
-    "description": "Instance owner only. Lists all workers that have registered with the controller.",
+    "description": "Instance-owner-only. Lists all workers that have registered with the controller.",
     "operationId": "list_2",
     "responses": {
      "200": {
@@ -4939,7 +4940,7 @@
      "Worker Auth"
     ],
     "summary": "Get worker credentials ID",
-    "description": "Instance owner only. Retrieves details of a specific registered worker.",
+    "description": "Instance-owner-only. Retrieves details of a specific registered worker.",
     "operationId": "get_2",
     "parameters": [
      {
@@ -5012,7 +5013,7 @@
      "Worker Auth"
     ],
     "summary": "Revoke worker credentials",
-    "description": "Instance owner only. Revokes a worker's credentials, forcing it to re-register.",
+    "description": "Instance-owner-only. Revokes a worker's credentials, forcing it to re-register.",
     "operationId": "revoke",
     "parameters": [
      {
@@ -5575,7 +5576,7 @@
      "Misc"
     ],
     "summary": "Force the refresh of the license online",
-    "description": "Only for Instance Owners.",
+    "description": "Instance-owner-only.",
     "operationId": "refreshLicense",
     "responses": {
      "200": {
@@ -8418,7 +8419,8 @@
     "tags": [
      "ServiceAccount"
     ],
-    "summary": "List service accounts. Instance-owner-only. ",
+    "summary": "List service accounts",
+    "description": "Instance-owner-only.",
     "operationId": "listServiceAccounts",
     "parameters": [
      {
@@ -10122,83 +10124,6 @@
     }
    }
   },
-  "/api/v1/tenants/{id}/examples": {
-   "delete": {
-    "tags": [
-     "Tenants"
-    ],
-    "summary": "Remove the example resources of a tenant",
-    "description": "Instance owner, or a member of the tenant allowed to delete its flows, apps, dashboards, assets and namespaces. Deletes the seeded resources and the namespace holding them.",
-    "operationId": "removeExamples",
-    "parameters": [
-     {
-      "name": "id",
-      "in": "path",
-      "description": "The tenant id",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
-    ],
-    "responses": {
-     "204": {
-      "description": "On success"
-     },
-     "404": {
-      "description": "When the tenant does not exist",
-      "content": {
-       "application/problem+json": {
-        "schema": {
-         "$ref": "#/components/schemas/ProblemDetail"
-        }
-       }
-      }
-     },
-     "401": {
-      "description": "Authentication required",
-      "content": {
-       "application/problem+json": {
-        "schema": {
-         "$ref": "#/components/schemas/ProblemDetail"
-        }
-       }
-      }
-     },
-     "403": {
-      "description": "Access denied",
-      "content": {
-       "application/problem+json": {
-        "schema": {
-         "$ref": "#/components/schemas/ProblemDetail"
-        }
-       }
-      }
-     },
-     "500": {
-      "description": "Internal server error",
-      "content": {
-       "application/problem+json": {
-        "schema": {
-         "$ref": "#/components/schemas/ProblemDetail"
-        }
-       }
-      }
-     }
-    },
-    "security": [
-     {
-      "bearerAuth": []
-     },
-     {
-      "basicAuth": []
-     }
-    ],
-    "x-kestra": {
-     "edition": "ee"
-    }
-   }
-  },
   "/api/v1/tenants/{id}/logo": {
    "post": {
     "tags": [
@@ -10302,6 +10227,7 @@
      "Tenants"
     ],
     "summary": "Get default dashboards for this tenant",
+    "description": "Instance-owner-only.",
     "operationId": "getDefaultDashboards",
     "parameters": [
      {
@@ -10373,6 +10299,7 @@
      "Tenants"
     ],
     "summary": "Update default dashboards for the entire tenant",
+    "description": "Instance-owner-only.",
     "operationId": "setTenantDefaultDashboards",
     "parameters": [
      {
@@ -10456,6 +10383,7 @@
      "Users"
     ],
     "summary": "Retrieve users",
+    "description": "Instance-owner-only.",
     "operationId": "listUsers",
     "parameters": [
      {
@@ -13294,11 +13222,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -13473,16 +13396,6 @@
       }
      },
      {
-      "name": "hideExamples",
-      "in": "query",
-      "description": "Exclude the apps flagged as examples",
-      "explode": false,
-      "schema": {
-       "type": "boolean",
-       "default": false
-      }
-     },
-     {
       "name": "filters",
       "in": "query",
       "description": "Filters",
@@ -13510,7 +13423,7 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/AppsController.ApiAppCatalog"
+         "$ref": "#/components/schemas/PagedResults_AppsController.ApiAppCatalogItem_"
         }
        }
       }
@@ -13935,11 +13848,6 @@
      "description": "The app",
      "content": {
       "application/x-yaml": {
-       "schema": {
-        "type": "string"
-       }
-      },
-      "application/yaml": {
        "schema": {
         "type": "string"
        }
@@ -15175,11 +15083,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -15502,11 +15405,6 @@
      "description": "The asset",
      "content": {
       "application/x-yaml": {
-       "schema": {
-        "type": "string"
-       }
-      },
-      "application/yaml": {
        "schema": {
         "type": "string"
        }
@@ -16452,11 +16350,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -16563,197 +16456,6 @@
      },
      "200": {
       "description": "deleteAsset 200 response"
-     },
-     "401": {
-      "description": "Authentication required",
-      "content": {
-       "application/problem+json": {
-        "schema": {
-         "$ref": "#/components/schemas/ProblemDetail"
-        }
-       }
-      }
-     },
-     "403": {
-      "description": "Access denied",
-      "content": {
-       "application/problem+json": {
-        "schema": {
-         "$ref": "#/components/schemas/ProblemDetail"
-        }
-       }
-      }
-     },
-     "500": {
-      "description": "Internal server error",
-      "content": {
-       "application/problem+json": {
-        "schema": {
-         "$ref": "#/components/schemas/ProblemDetail"
-        }
-       }
-      }
-     }
-    },
-    "security": [
-     {
-      "bearerAuth": []
-     },
-     {
-      "basicAuth": []
-     }
-    ],
-    "x-kestra": {
-     "edition": "ee"
-    }
-   },
-   "patch": {
-    "tags": [
-     "Assets"
-    ],
-    "summary": "Partially update an asset",
-    "operationId": "patchAsset",
-    "parameters": [
-     {
-      "name": "id",
-      "in": "path",
-      "description": "The ID of the asset",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "tenant",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
-    ],
-    "requestBody": {
-     "description": "The asset fields to update",
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/AssetsController.PatchAsset"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "423": {
-      "description": "Asset locked",
-      "content": {
-       "application/problem+json": {
-        "schema": {
-         "$ref": "#/components/schemas/ProblemDetail"
-        }
-       }
-      }
-     },
-     "200": {
-      "description": "patchAsset 200 response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/AssetsController.ApiAsset"
-        }
-       }
-      }
-     },
-     "401": {
-      "description": "Authentication required",
-      "content": {
-       "application/problem+json": {
-        "schema": {
-         "$ref": "#/components/schemas/ProblemDetail"
-        }
-       }
-      }
-     },
-     "403": {
-      "description": "Access denied",
-      "content": {
-       "application/problem+json": {
-        "schema": {
-         "$ref": "#/components/schemas/ProblemDetail"
-        }
-       }
-      }
-     },
-     "500": {
-      "description": "Internal server error",
-      "content": {
-       "application/problem+json": {
-        "schema": {
-         "$ref": "#/components/schemas/ProblemDetail"
-        }
-       }
-      }
-     }
-    },
-    "security": [
-     {
-      "bearerAuth": []
-     },
-     {
-      "basicAuth": []
-     }
-    ],
-    "x-kestra": {
-     "edition": "ee"
-    }
-   }
-  },
-  "/api/v1/{tenant}/assets/{id}/actions/run": {
-   "post": {
-    "tags": [
-     "Assets"
-    ],
-    "summary": "Run one of an asset's attached flow actions",
-    "operationId": "runAssetAction",
-    "parameters": [
-     {
-      "name": "id",
-      "in": "path",
-      "description": "The ID of the asset",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "tenant",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/AssetsController.RunAssetActionRequest"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "description": "runAssetAction 200 response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/AssetsController.RunAssetActionResponse"
-        }
-       }
-      }
      },
      "401": {
       "description": "Authentication required",
@@ -19408,11 +19110,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -19759,6 +19456,98 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/BlueprintController.UseBlueprintTemplateResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Authentication required",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProblemDetail"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Access denied",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProblemDetail"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Internal server error",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProblemDetail"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     },
+     {
+      "basicAuth": []
+     }
+    ],
+    "x-kestra": {
+     "edition": "ee"
+    }
+   }
+  },
+  "/api/v1/{tenant}/blueprints/flows/{id}/use-template/validate": {
+   "post": {
+    "tags": [
+     "Blueprints"
+    ],
+    "summary": "Validate the template arguments of a Flow Blueprint template",
+    "description": "Resolves the template arguments against the values already provided, so conditional arguments ('dependsOn') and validation errors can be rendered by the form. Requires BLUEPRINT permission.",
+    "operationId": "validateBlueprintTemplateArguments",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "description": "The flow blueprint id to use",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "tenant",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BlueprintController.UseBlueprintTemplateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "validateBlueprintTemplateArguments 200 response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BlueprintController.ApiValidateBlueprintTemplateArgumentsResponse"
         }
        }
       }
@@ -21197,7 +20986,7 @@
      "Cases"
     ],
     "summary": "Create a case from a task run, or attach to a matching open case",
-    "description": "Best-effort creates a case from a task run, or attaches the triggering execution to a matching already-open case (same tenant + flow namespace/id + task id), used by the `CreateCase` plugin task. This is a check-then-act, not atomic: concurrent runs of the same task can each create their own case. Unlike #createCaseFromRequest, title/description are stored verbatim: the task has already rendered any Pebble expressions itself.",
+    "description": "Creates a case from a task run, or attaches the triggering execution to a matching already-open case, used by the `CreateCase` plugin task. A match is the same tenant + `deduplicationKey` when one is set, otherwise the same flow namespace/id + task id. The find-or-create is serialized per match through a lock, and fails with a 503 when the lock cannot be taken in time rather than risk a duplicate case. Unlike #createCaseFromRequest, title/description are stored verbatim: the task has already rendered any Pebble expressions itself.",
     "operationId": "createFromTask",
     "parameters": [
      {
@@ -21875,7 +21664,10 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/CasesController.RunActionResponse"
+         "type": "object",
+         "additionalProperties": {
+          "type": "string"
+         }
         }
        }
       }
@@ -23747,6 +23539,7 @@
      "Flows"
     ],
     "summary": "Search for flow concurrency limits",
+    "description": "Instance-owner-only.",
     "operationId": "searchConcurrencyLimitsasInstanceOwner",
     "parameters": [
      {
@@ -23899,6 +23692,7 @@
      "Flows"
     ],
     "summary": "Update a flow concurrency limit",
+    "description": "Instance-owner-only.",
     "operationId": "updateConcurrencyLimitasInstanceOwner",
     "parameters": [
      {
@@ -24651,11 +24445,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -25061,11 +24850,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -25146,11 +24930,6 @@
      "description": "The chart definition as YAML",
      "content": {
       "application/x-yaml": {
-       "schema": {
-        "type": "string"
-       }
-      },
-      "application/yaml": {
        "schema": {
         "type": "string"
        }
@@ -25319,11 +25098,6 @@
      "description": "The dashboard definition as YAML",
      "content": {
       "application/x-yaml": {
-       "schema": {
-        "type": "string"
-       }
-      },
-      "application/yaml": {
        "schema": {
         "type": "string"
        }
@@ -25683,6 +25457,7 @@
      "Tenants"
     ],
     "summary": "Get tenant dependencies",
+    "description": "Instance-owner-only.",
     "operationId": "getFlowDependenciesFromTenant",
     "parameters": [
      {
@@ -30778,7 +30553,8 @@
         }
        }
       }
-     }
+     },
+     "required": true
     },
     "responses": {
      "200": {
@@ -30981,7 +30757,8 @@
         }
        }
       }
-     }
+     },
+     "required": true
     },
     "responses": {
      "204": {
@@ -31171,14 +30948,10 @@
       "name": "state",
       "in": "query",
       "description": "The new state of the execution",
+      "required": true,
       "explode": false,
       "schema": {
-       "nullable": true,
-       "allOf": [
-        {
-         "$ref": "#/components/schemas/State.Type"
-        }
-       ]
+       "$ref": "#/components/schemas/State.Type"
       }
      },
      {
@@ -32128,9 +31901,9 @@
       "name": "labels",
       "in": "query",
       "description": "The labels as a list of 'key:value'",
+      "required": true,
       "schema": {
        "type": "array",
-       "nullable": true,
        "items": {
         "type": "string"
        }
@@ -32168,7 +31941,8 @@
         }
        }
       }
-     }
+     },
+     "required": true
     },
     "responses": {
      "409": {
@@ -32349,11 +32123,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -32466,12 +32235,6 @@
         "type": "string",
         "nullable": true
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string",
-        "nullable": true
-       }
       }
      }
     },
@@ -32568,6 +32331,16 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/BulkResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Validation errors",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProblemDetail"
         }
        }
       }
@@ -33476,11 +33249,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -33571,11 +33339,6 @@
      "description": "The flow source code",
      "content": {
       "application/x-yaml": {
-       "schema": {
-        "type": "string"
-       }
-      },
-      "application/yaml": {
        "schema": {
         "type": "string"
        }
@@ -34649,11 +34412,6 @@
         "type": "object"
        }
       },
-      "application/yaml": {
-       "schema": {
-        "type": "object"
-       }
-      },
       "application/json": {
        "schema": {
         "type": "object"
@@ -34884,15 +34642,6 @@
     "operationId": "updateFlowsInNamespace",
     "parameters": [
      {
-      "name": "namespace",
-      "in": "path",
-      "description": "The flow namespace",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
       "name": "delete",
       "in": "query",
       "description": "If missing flows should be deleted",
@@ -34913,6 +34662,15 @@
       }
      },
      {
+      "name": "namespace",
+      "in": "path",
+      "description": "The flow namespace",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "tenant",
       "in": "path",
       "required": true,
@@ -34922,7 +34680,15 @@
      }
     ],
     "requestBody": {
-     "description": "A list of flows source code"
+     "description": "A list of flows source code",
+     "content": {
+      "application/x-yaml": {
+       "schema": {
+        "type": "string"
+       }
+      }
+     },
+     "required": true
     },
     "responses": {
      "200": {
@@ -35144,11 +34910,6 @@
      "description": "The flow source code",
      "content": {
       "application/x-yaml": {
-       "schema": {
-        "type": "string"
-       }
-      },
-      "application/yaml": {
        "schema": {
         "type": "string"
        }
@@ -40052,10 +39813,10 @@
       "name": "triggerId",
       "in": "query",
       "description": "The trigger id",
+      "required": true,
       "explode": false,
       "schema": {
-       "type": "string",
-       "nullable": true
+       "type": "string"
       }
      },
      {
@@ -44197,11 +43958,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -44674,11 +44430,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -44860,11 +44611,6 @@
     "requestBody": {
      "content": {
       "application/x-yaml": {
-       "schema": {
-        "type": "string"
-       }
-      },
-      "application/yaml": {
        "schema": {
         "type": "string"
        }
@@ -45364,11 +45110,6 @@
     "requestBody": {
      "content": {
       "application/x-yaml": {
-       "schema": {
-        "type": "string"
-       }
-      },
-      "application/yaml": {
        "schema": {
         "type": "string"
        }
@@ -46160,11 +45901,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -46703,11 +46439,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -46873,11 +46604,6 @@
     "requestBody": {
      "content": {
       "application/x-yaml": {
-       "schema": {
-        "type": "string"
-       }
-      },
-      "application/yaml": {
        "schema": {
         "type": "string"
        }
@@ -47941,6 +47667,7 @@
      "Quotas"
     ],
     "summary": "Search for quota limits",
+    "description": "Instance-owner-only.",
     "operationId": "searchQuotaLimits",
     "parameters": [
      {
@@ -48016,6 +47743,7 @@
      "Quotas"
     ],
     "summary": "Reset a quota limit",
+    "description": "Instance-owner-only.",
     "operationId": "resetQuotaLimit",
     "parameters": [
      {
@@ -49861,7 +49589,7 @@
      "content": {
       "application/json": {
        "schema": {
-        "$ref": "#/components/schemas/IAMServiceAccountController.ApiUpdateServiceAccountRequest"
+        "$ref": "#/components/schemas/IAMServiceAccountController.ApiServiceAccountRequest"
        }
       }
      },
@@ -50285,7 +50013,7 @@
      {
       "name": "from",
       "in": "query",
-      "description": "The start date, defaulting to the current month when omitted",
+      "description": "The start date",
       "schema": {
        "type": "string",
        "format": "date",
@@ -51120,11 +50848,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -51745,7 +51468,7 @@
      "TestSuites"
     ],
     "summary": "Run multiple TestSuites by query",
-    "description": "Executes all TestSuites impacted by the specified filter. Requires TESTSUITE permission with the EXECUTE action.",
+    "description": "Executes all TestSuites impacted by the specified filter. Requires TESTSUITE and FLOW permissions with the EXECUTE action.",
     "operationId": "runTestSuitesByQuery",
     "parameters": [
      {
@@ -51988,11 +51711,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -52184,11 +51902,6 @@
        "schema": {
         "type": "string"
        }
-      },
-      "application/yaml": {
-       "schema": {
-        "type": "string"
-       }
       }
      },
      "required": true
@@ -52343,7 +52056,7 @@
      "TestSuites"
     ],
     "summary": "Run a full test",
-    "description": "Executes all test cases in the specified test. Requires TESTSUITE permission with the EXECUTE action.",
+    "description": "Executes all test cases in the specified test. Requires TESTSUITE and FLOW permissions with the EXECUTE action.",
     "operationId": "runTestSuite",
     "parameters": [
      {
@@ -52477,16 +52190,6 @@
      },
      "409": {
       "description": "If the backfill cannot be created",
-      "content": {
-       "application/problem+json": {
-        "schema": {
-         "$ref": "#/components/schemas/ProblemDetail"
-        }
-       }
-      }
-     },
-     "422": {
-      "description": "If the backfill end date is not after its start date, or if the trigger is not a schedule trigger",
       "content": {
        "application/problem+json": {
         "schema": {
@@ -53716,7 +53419,6 @@
         "LABELS",
         "TAGS",
         "METADATA",
-        "ASSET_EXPIRY",
         "FLOW_ID",
         "FLOW_REVISION",
         "ID",
@@ -54763,6 +54465,19 @@
     "operationId": "tenantUsage",
     "parameters": [
      {
+      "name": "days",
+      "in": "query",
+      "description": "The rolling window, in days, the execution figures cover",
+      "explode": false,
+      "schema": {
+       "maximum": 30,
+       "minimum": 1,
+       "type": "integer",
+       "format": "int32",
+       "default": 1
+      }
+     },
+     {
       "name": "tenant",
       "in": "path",
       "required": true,
@@ -54834,6 +54549,19 @@
     "summary": "Retrieve instance usage information",
     "operationId": "getUsages",
     "parameters": [
+     {
+      "name": "days",
+      "in": "query",
+      "description": "The rolling window, in days, the execution figures cover",
+      "explode": false,
+      "schema": {
+       "maximum": 30,
+       "minimum": 1,
+       "type": "integer",
+       "format": "int32",
+       "default": 1
+      }
+     },
      {
       "name": "tenant",
       "in": "path",
@@ -55203,9 +54931,7 @@
       }
      },
      "outputs": {
-      "title": "Output values available and exposes to other flows.",
       "type": "array",
-      "description": "Output values make information about the execution of your Flow available and expose for other Kestra flows to use. Output values are similar to return values in programming languages.",
       "items": {
        "$ref": "#/components/schemas/Output"
       }
@@ -57748,20 +57474,18 @@
    },
    "ApiUser": {
     "type": "object",
+    "properties": {
+     "auths": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ApiAuth"
+      }
+     }
+    },
+    "description": "The acting user, when it can still be resolved",
     "allOf": [
      {
       "$ref": "#/components/schemas/AbstractUser"
-     },
-     {
-      "type": "object",
-      "properties": {
-       "auths": {
-        "type": "array",
-        "items": {
-         "$ref": "#/components/schemas/ApiAuth"
-        }
-       }
-      }
      }
     ]
    },
@@ -57850,26 +57574,6 @@
      }
     }
    },
-   "AppsController.ApiAppCatalog": {
-    "type": "object",
-    "properties": {
-     "results": {
-      "type": "array",
-      "items": {
-       "$ref": "#/components/schemas/AppsController.ApiAppCatalogItem"
-      }
-     },
-     "total": {
-      "type": "integer",
-      "format": "int64"
-     },
-     "exampleCount": {
-      "type": "integer",
-      "format": "int64"
-     }
-    },
-    "description": "Same wire shape as PagedResults plus `exampleCount`, so existing consumers keep reading `results` and `total` unchanged."
-   },
    "AppsController.ApiAppCatalogItem": {
     "type": "object",
     "properties": {
@@ -57893,9 +57597,6 @@
      },
      "thumbnail": {
       "type": "string"
-     },
-     "example": {
-      "type": "boolean"
      }
     }
    },
@@ -57973,11 +57674,15 @@
     }
    },
    "AppsController.ApiBulkOperationRequest": {
+    "required": [
+     "uids"
+    ],
     "type": "object",
     "properties": {
      "uids": {
       "type": "array",
       "items": {
+       "minLength": 1,
        "type": "string"
       }
      }
@@ -58135,17 +57840,6 @@
     ],
     "type": "object",
     "properties": {
-     "status": {
-      "type": "string"
-     },
-     "ttl": {
-      "pattern": "(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z)?",
-      "type": "string",
-      "x-pattern-message": "must be a UTC instant with millis (yyyy-MM-dd'T'HH:mm:ss.SSS'Z'), or empty for no expiry"
-     },
-     "owner": {
-      "type": "string"
-     },
      "namespace": {
       "maxLength": 150,
       "minLength": 1,
@@ -58172,14 +57866,6 @@
       "type": "object",
       "additionalProperties": {
        "type": "object"
-      }
-     },
-     "assetActions": {
-      "title": "The day-2 actions offered on this asset, each backing onto a flow.",
-      "maxItems": 100,
-      "type": "array",
-      "items": {
-       "$ref": "#/components/schemas/FlowAction"
       }
      }
     }
@@ -58290,25 +57976,10 @@
      "description": {
       "type": "string"
      },
-     "status": {
-      "type": "string"
-     },
-     "ttl": {
-      "type": "string"
-     },
-     "owner": {
-      "type": "string"
-     },
      "metadata": {
       "type": "object",
       "additionalProperties": {
        "type": "object"
-      }
-     },
-     "assetActions": {
-      "type": "array",
-      "items": {
-       "$ref": "#/components/schemas/FlowAction"
       }
      },
      "created": {
@@ -58478,75 +58149,6 @@
      "taskRunId": {
       "type": "string",
       "nullable": true
-     }
-    }
-   },
-   "AssetsController.PatchAsset": {
-    "type": "object",
-    "properties": {
-     "description": {
-      "type": "string"
-     },
-     "displayName": {
-      "type": "string"
-     },
-     "metadata": {
-      "type": "object",
-      "additionalProperties": {
-       "type": "object"
-      }
-     }
-    }
-   },
-   "AssetsController.RunAssetActionRequest": {
-    "required": [
-     "flowId",
-     "namespace"
-    ],
-    "type": "object",
-    "properties": {
-     "namespace": {
-      "type": "string"
-     },
-     "flowId": {
-      "type": "string"
-     },
-     "inputs": {
-      "type": "object",
-      "additionalProperties": {
-       "type": "object"
-      },
-      "nullable": true
-     },
-     "labels": {
-      "type": "array",
-      "nullable": true,
-      "items": {
-       "$ref": "#/components/schemas/Label"
-      }
-     },
-     "scheduleDate": {
-      "type": "string",
-      "format": "date-time",
-      "nullable": true
-     },
-     "breakpoints": {
-      "type": "array",
-      "nullable": true,
-      "items": {
-       "type": "string"
-      }
-     }
-    }
-   },
-   "AssetsController.RunAssetActionResponse": {
-    "type": "object",
-    "properties": {
-     "executionId": {
-      "type": "string"
-     },
-     "assetId": {
-      "type": "string"
      }
     }
    },
@@ -58743,17 +58345,6 @@
      "PROMOTE",
      "UNKNOWN"
     ]
-   },
-   "AuthConfig": {
-    "type": "object",
-    "properties": {
-     "type": {
-      "$ref": "#/components/schemas/AuthConfig.Type"
-     }
-    }
-   },
-   "AuthConfig.Type": {
-    "type": "object"
    },
    "AuthController.Auth": {
     "type": "object",
@@ -59205,6 +58796,61 @@
      }
     }
    },
+   "BlueprintController.ApiValidateBlueprintTemplateArgumentsResponse": {
+    "required": [
+     "inputs"
+    ],
+    "type": "object",
+    "properties": {
+     "inputs": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/BlueprintController.ApiValidateBlueprintTemplateArgumentsResponse.ApiTemplateArgument"
+      }
+     }
+    }
+   },
+   "BlueprintController.ApiValidateBlueprintTemplateArgumentsResponse.ApiTemplateArgument": {
+    "required": [
+     "errors",
+     "input"
+    ],
+    "type": "object",
+    "properties": {
+     "input": {
+      "$ref": "#/components/schemas/Input_Object_"
+     },
+     "value": {
+      "type": "object"
+     },
+     "enabled": {
+      "type": "boolean"
+     },
+     "isDefault": {
+      "type": "boolean"
+     },
+     "errors": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/BlueprintController.ApiValidateBlueprintTemplateArgumentsResponse.ApiTemplateArgumentError"
+      }
+     }
+    }
+   },
+   "BlueprintController.ApiValidateBlueprintTemplateArgumentsResponse.ApiTemplateArgumentError": {
+    "required": [
+     "message"
+    ],
+    "type": "object",
+    "properties": {
+     "message": {
+      "type": "string"
+     },
+     "renderError": {
+      "type": "boolean"
+     }
+    }
+   },
    "BlueprintController.FlowBlueprintCreateOrUpdate": {
     "required": [
      "source",
@@ -59273,6 +58919,12 @@
       "additionalProperties": {
        "$ref": "#/components/schemas/Input_Object_"
       }
+     },
+     "templateArgumentsOrder": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
      }
     }
    },
@@ -59335,6 +58987,20 @@
       "type": "boolean"
      },
      "ttl": {
+      "type": "string"
+     }
+    }
+   },
+   "CaseAction": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "namespace": {
+      "type": "string"
+     },
+     "flowId": {
       "type": "string"
      }
     }
@@ -59450,7 +59116,7 @@
      "defaultActions": {
       "type": "array",
       "items": {
-       "$ref": "#/components/schemas/FlowAction"
+       "$ref": "#/components/schemas/CaseAction"
       }
      },
      "isDefault": {
@@ -59576,7 +59242,7 @@
       "type": "array",
       "nullable": true,
       "items": {
-       "$ref": "#/components/schemas/FlowAction"
+       "$ref": "#/components/schemas/CaseAction"
       }
      },
      "isDefault": {
@@ -59657,7 +59323,7 @@
      "actions": {
       "type": "array",
       "items": {
-       "$ref": "#/components/schemas/FlowAction"
+       "$ref": "#/components/schemas/CaseAction"
       }
      },
      "assetIds": {
@@ -59986,7 +59652,7 @@
       "type": "array",
       "nullable": true,
       "items": {
-       "$ref": "#/components/schemas/FlowAction"
+       "$ref": "#/components/schemas/CaseAction"
       }
      }
     }
@@ -60069,7 +59735,7 @@
       "type": "array",
       "nullable": true,
       "items": {
-       "$ref": "#/components/schemas/FlowAction"
+       "$ref": "#/components/schemas/CaseAction"
       }
      },
      "linkMatchingExecutions": {
@@ -60093,6 +59759,11 @@
       "nullable": true
      },
      "caseId": {
+      "type": "string",
+      "nullable": true
+     },
+     "deduplicationKey": {
+      "maxLength": 250,
       "type": "string",
       "nullable": true
      }
@@ -60247,17 +59918,6 @@
       "items": {
        "type": "string"
       }
-     }
-    }
-   },
-   "CasesController.RunActionResponse": {
-    "type": "object",
-    "properties": {
-     "executionId": {
-      "type": "string"
-     },
-     "caseId": {
-      "type": "string"
      }
     }
    },
@@ -60906,152 +60566,102 @@
     ]
    },
    "Event_AppResponse_": {
-    "required": [
-     "data"
-    ],
     "type": "object",
     "properties": {
      "data": {
       "$ref": "#/components/schemas/AppResponse"
      },
      "id": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      },
      "name": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      },
      "comment": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      },
      "retry": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      }
     }
    },
    "Event_ExecutionStatusEvent_": {
-    "required": [
-     "data"
-    ],
     "type": "object",
     "properties": {
      "data": {
       "$ref": "#/components/schemas/ExecutionStatusEvent"
      },
      "id": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      },
      "name": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      },
      "comment": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      },
      "retry": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      }
     }
    },
    "Event_Execution_": {
-    "required": [
-     "data"
-    ],
     "type": "object",
     "properties": {
      "data": {
       "$ref": "#/components/schemas/Execution"
      },
      "id": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      },
      "name": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      },
      "comment": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      },
      "retry": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      }
     }
    },
    "Event_FollowLogEvent_": {
-    "required": [
-     "data"
-    ],
     "type": "object",
     "properties": {
      "data": {
       "$ref": "#/components/schemas/FollowLogEvent"
      },
      "id": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      },
      "name": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      },
      "comment": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      },
      "retry": {
-      "type": "string",
-      "nullable": true
+      "type": "string"
      }
     }
    },
    "Event_Object_": {
-    "required": [
-     "data"
-    ],
     "type": "object",
     "properties": {
      "data": {
       "type": "object"
      },
      "id": {
-      "type": "string",
-      "nullable": true
-     },
-     "name": {
-      "type": "string",
-      "nullable": true
-     },
-     "comment": {
-      "type": "string",
-      "nullable": true
-     },
-     "retry": {
-      "type": "string",
-      "nullable": true
-     }
-    }
-   },
-   "ExampleSeedState": {
-    "type": "object",
-    "properties": {
-     "type": {
-      "$ref": "#/components/schemas/TenantType"
-     },
-     "version": {
       "type": "string"
      },
-     "seededAt": {
-      "type": "string",
-      "format": "date-time"
+     "name": {
+      "type": "string"
+     },
+     "comment": {
+      "type": "string"
+     },
+     "retry": {
+      "type": "string"
      }
     }
    },
@@ -61729,14 +61339,6 @@
          "$ref": "#/components/schemas/Input_Object_"
         }
        },
-       "outputs": {
-        "title": "Output values available and exposes to other flows.",
-        "type": "array",
-        "description": "Output values make information about the execution of your Flow available and expose for other Kestra flows to use. Output values are similar to return values in programming languages.",
-        "items": {
-         "$ref": "#/components/schemas/Output"
-        }
-       },
        "disabled": {
         "title": "Whether the flow is disabled.",
         "type": "boolean",
@@ -61817,6 +61419,14 @@
          }
         ]
        },
+       "outputs": {
+        "title": "Output values available and exposes to other flows.",
+        "type": "array",
+        "description": "Output values make information about the execution of your Flow available and expose for other Kestra flows to use. Output values are similar to return values in programming languages.",
+        "items": {
+         "$ref": "#/components/schemas/Output"
+        }
+       },
        "retry": {
         "title": "Retry",
         "type": "object",
@@ -61847,30 +61457,6 @@
       }
      }
     ]
-   },
-   "FlowAction": {
-    "required": [
-     "flowId",
-     "namespace"
-    ],
-    "type": "object",
-    "properties": {
-     "namespace": {
-      "title": "The namespace of the flow backing this action.",
-      "minLength": 1,
-      "type": "string"
-     },
-     "flowId": {
-      "title": "The id of the flow backing this action.",
-      "minLength": 1,
-      "type": "string"
-     },
-     "label": {
-      "title": "The label displayed on this action.",
-      "type": "string",
-      "nullable": true
-     }
-    }
    },
    "FlowController.FlowWithDeprecatedTasks": {
     "type": "object",
@@ -61937,9 +61523,7 @@
         }
        },
        "outputs": {
-        "title": "Output values available and exposes to other flows.",
         "type": "array",
-        "description": "Output values make information about the execution of your Flow available and expose for other Kestra flows to use. Output values are similar to return values in programming languages.",
         "items": {
          "$ref": "#/components/schemas/Output"
         }
@@ -62499,14 +62083,6 @@
          "$ref": "#/components/schemas/Input_Object_"
         }
        },
-       "outputs": {
-        "title": "Output values available and exposes to other flows.",
-        "type": "array",
-        "description": "Output values make information about the execution of your Flow available and expose for other Kestra flows to use. Output values are similar to return values in programming languages.",
-        "items": {
-         "$ref": "#/components/schemas/Output"
-        }
-       },
        "disabled": {
         "title": "Whether the flow is disabled.",
         "type": "boolean",
@@ -62546,6 +62122,14 @@
           "$ref": "#/components/schemas/Concurrency"
          }
         ]
+       },
+       "outputs": {
+        "title": "Output values available and exposes to other flows.",
+        "type": "array",
+        "description": "Output values make information about the execution of your Flow available and expose for other Kestra flows to use. Output values are similar to return values in programming languages.",
+        "items": {
+         "$ref": "#/components/schemas/Output"
+        }
        },
        "sla": {
         "type": "array",
@@ -62890,7 +62474,6 @@
       }
      },
      "email": {
-      "minLength": 1,
       "type": "string"
      }
     }
@@ -63411,31 +62994,6 @@
      }
     },
     "description": "A User Service Account."
-   },
-   "IAMServiceAccountController.ApiUpdateServiceAccountRequest": {
-    "required": [
-     "name"
-    ],
-    "type": "object",
-    "properties": {
-     "groups": {
-      "type": "array",
-      "items": {
-       "$ref": "#/components/schemas/IAMServiceAccountController.ApiGroup"
-      }
-     },
-     "name": {
-      "pattern": "^(?=.{1,63}$)[a-z0-9]+(?:-[a-z0-9]+)*$",
-      "type": "string"
-     },
-     "description": {
-      "type": "string"
-     },
-     "instanceOwner": {
-      "type": "boolean"
-     }
-    },
-    "description": "Update payload for a service account. It carries no `username`: the login is chosen at creation and is immutable, so exposing it here would let a caller send a value that is silently dropped."
    },
    "IAMTenantAccessController.ApiAuthentication": {
     "type": "object",
@@ -64708,9 +64266,6 @@
      "name": {
       "type": "string"
      },
-     "type": {
-      "$ref": "#/components/schemas/TenantType"
-     },
      "logo": {
       "type": "string"
      }
@@ -65114,6 +64669,10 @@
      "gracePeriod": {
       "type": "string",
       "format": "date-time"
+     },
+     "expiryWarningDays": {
+      "type": "integer",
+      "format": "int64"
      }
     }
    },
@@ -65434,12 +64993,7 @@
       "$ref": "#/components/schemas/OAuth2ConfigType"
      }
     },
-    "description": "OAuth2 authentication configuration (sensitive fields masked)",
-    "allOf": [
-     {
-      "$ref": "#/components/schemas/AuthConfig"
-     }
-    ]
+    "description": "OAuth2 authentication configuration (sensitive fields masked)"
    },
    "OAuth2ConfigType": {
     "type": "string",
@@ -65464,6 +65018,10 @@
       "type": "string"
      },
      "executionId": {
+      "type": "string",
+      "nullable": true
+     },
+     "deduplicationKey": {
       "type": "string",
       "nullable": true
      }
@@ -65741,6 +65299,25 @@
       "type": "array",
       "items": {
        "$ref": "#/components/schemas/ApiTriggerState"
+      }
+     },
+     "total": {
+      "type": "integer",
+      "format": "int64"
+     }
+    }
+   },
+   "PagedResults_AppsController.ApiAppCatalogItem_": {
+    "required": [
+     "results",
+     "total"
+    ],
+    "type": "object",
+    "properties": {
+     "results": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AppsController.ApiAppCatalogItem"
       }
      },
      "total": {
@@ -66599,13 +66176,6 @@
       "items": {
        "$ref": "#/components/schemas/PebbleFunction.Argument"
       }
-     },
-     "deprecated": {
-      "type": "boolean"
-     },
-     "replacement": {
-      "type": "string",
-      "nullable": true
      }
     }
    },
@@ -66699,12 +66269,6 @@
        "$ref": "#/components/schemas/Plugin.PluginElementMetadata"
       }
      },
-     "assets": {
-      "type": "array",
-      "items": {
-       "$ref": "#/components/schemas/Plugin.PluginElementMetadata"
-      }
-     },
      "apps": {
       "type": "array",
       "items": {
@@ -66772,6 +66336,12 @@
      },
      "description": {
       "type": "string"
+     },
+     "aliases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
      }
     }
    },
@@ -67735,7 +67305,6 @@
      "labels",
      "tags",
      "metadata",
-     "assetExpiry",
      "flowId",
      "flowRevision",
      "id",
@@ -67794,7 +67363,6 @@
      "LABELS",
      "TAGS",
      "METADATA",
-     "ASSET_EXPIRY",
      "FLOW_ID",
      "FLOW_REVISION",
      "ID",
@@ -68382,6 +67950,9 @@
       "title": "The type of the rule.",
       "minLength": 1,
       "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*(\\.[A-Za-z_$][A-Za-z0-9_$]*)*$",
+      "type": "string"
+     },
+     "id": {
       "type": "string"
      },
      "on": {
@@ -69943,14 +69514,10 @@
     "required": [
      "deleted",
      "id",
-     "name",
-     "type"
+     "name"
     ],
     "type": "object",
     "properties": {
-     "type": {
-      "$ref": "#/components/schemas/TenantType"
-     },
      "storageIsolation": {
       "$ref": "#/components/schemas/Isolation"
      },
@@ -69961,9 +69528,6 @@
       "type": "string"
      },
      "name": {
-      "type": "string"
-     },
-     "description": {
       "type": "string"
      },
      "deleted": {
@@ -70121,19 +69685,8 @@
     "properties": {
      "dashboard": {
       "$ref": "#/components/schemas/DashboardSettings"
-     },
-     "examples": {
-      "$ref": "#/components/schemas/ExampleSeedState"
      }
     }
-   },
-   "TenantType": {
-    "type": "string",
-    "enum": [
-     "DEFAULT",
-     "INFRASTRUCTURE",
-     "UNKNOWN"
-    ]
    },
    "TenantUsage": {
     "type": "object",
